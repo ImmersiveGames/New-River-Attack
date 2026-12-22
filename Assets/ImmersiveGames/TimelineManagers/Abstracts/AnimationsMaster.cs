@@ -1,4 +1,4 @@
-﻿using Cinemachine;
+﻿
 using NewRiverAttack.GamePlayManagers;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -11,7 +11,7 @@ namespace ImmersiveGames.TimelineManagers.Abstracts
         protected GamePlayManager GamePlayManagerRef;
         protected PlayersManager PlayersManagerRef;
         protected TimelineManager TimelineManagerRef;
-        protected CinemachineVirtualCamera VirtualCamera;
+        protected Unity.Cinemachine.CinemachineVirtualCamera VirtualCamera;
         
         protected virtual void SetInitialReferences()
         {
@@ -20,7 +20,7 @@ namespace ImmersiveGames.TimelineManagers.Abstracts
             _playableDirector = GetComponent<PlayableDirector>();
             _playableDirector.gameObject.SetActive(true);
             TimelineManagerRef = new TimelineManager(_playableDirector);
-            VirtualCamera = GetComponentInChildren<CinemachineVirtualCamera>();
+            VirtualCamera = GetComponentInChildren<Unity.Cinemachine.CinemachineVirtualCamera>();
         }
         protected void PlayTimeline()
         {

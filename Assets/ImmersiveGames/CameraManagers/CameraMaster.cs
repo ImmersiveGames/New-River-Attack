@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using ImmersiveGames.DebugManagers;
 using NewRiverAttack.PlayerManagers.PlayerSystems;
 using UnityEngine;
@@ -7,7 +7,7 @@ namespace ImmersiveGames.CameraManagers
 {
     public class CameraMaster : MonoBehaviour
     {
-        private static CinemachineVirtualCamera _virtualCamera;
+        private static Unity.Cinemachine.CinemachineVirtualCamera _virtualCamera;
 
         private void Awake()
         {
@@ -27,7 +27,7 @@ namespace ImmersiveGames.CameraManagers
         }
         private void SetInitialReferences()
         {
-            _virtualCamera = GetComponent<CinemachineVirtualCamera>();
+            _virtualCamera = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>();
         }
     }
 }

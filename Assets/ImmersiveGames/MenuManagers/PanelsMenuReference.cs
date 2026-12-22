@@ -1,5 +1,5 @@
 ﻿using System;
-using Cinemachine;
+
 using UnityEngine;
 
 namespace ImmersiveGames.MenuManagers
@@ -10,6 +10,6 @@ namespace ImmersiveGames.MenuManagers
         public GameObject menuGameObject;
         public GameObject firstSelect;
         public float startTimelineAnimation;
-        public CinemachineVirtualCameraBase virtualCameraBase;
+        public Unity.Cinemachine.CinemachineVirtualCameraBase virtualCameraBase;
     }
 }

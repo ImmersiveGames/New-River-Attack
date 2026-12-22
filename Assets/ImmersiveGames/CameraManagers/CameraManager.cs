@@ -1,4 +1,4 @@
-﻿using Cinemachine;
+﻿
 using ImmersiveGames.Utils;
 using UnityEngine;
 
@@ -6,10 +6,10 @@ namespace ImmersiveGames.CameraManagers
 {
     public class CameraManager : Singleton<CameraManager>
     {
-        public CinemachineVirtualCamera[] virtualCameras;
+        public Unity.Cinemachine.CinemachineVirtualCamera[] virtualCameras;
 
-        private static CinemachineVirtualCamera _endVirtualCamera;
-        private static CinemachineVirtualCamera _startVirtualCamera;
+        private static Unity.Cinemachine.CinemachineVirtualCamera _endVirtualCamera;
+        private static Unity.Cinemachine.CinemachineVirtualCamera _startVirtualCamera;
 
         protected override void Awake()
         {

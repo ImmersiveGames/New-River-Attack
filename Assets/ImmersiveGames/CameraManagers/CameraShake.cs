@@ -1,15 +1,15 @@
-﻿using Cinemachine;
+﻿
 using UnityEngine;
 
 namespace ImmersiveGames.CameraManagers
 {
-    [RequireComponent(typeof(CinemachineVirtualCamera))]
+    [RequireComponent(typeof(Unity.Cinemachine.CinemachineVirtualCamera))]
     public class CameraShake : MonoBehaviour
     {
         public static CameraShake Instance { get; private set; }
         
-        private CinemachineVirtualCamera _virtualCamera;
-        private CinemachineBasicMultiChannelPerlin _cineMachineBasicMultiChannelPerlin;
+        private Unity.Cinemachine.CinemachineVirtualCamera _virtualCamera;
+        private Unity.Cinemachine.CinemachineBasicMultiChannelPerlin _cineMachineBasicMultiChannelPerlin;
         
         private float _shakeTimer;
         private float _shakeTimerTotal;
@@ -27,8 +27,8 @@ namespace ImmersiveGames.CameraManagers
                 return;
             }
 
-            _virtualCamera = GetComponent<CinemachineVirtualCamera>();
-            _cineMachineBasicMultiChannelPerlin = _virtualCamera.GetCinemachineComponent<CinemachineBasicMultiChannelPerlin>();
+            _virtualCamera = GetComponent<Unity.Cinemachine.CinemachineVirtualCamera>();
+            _cineMachineBasicMultiChannelPerlin = _virtualCamera.GetCinemachineComponent<Unity.Cinemachine.CinemachineBasicMultiChannelPerlin>();
         }
 
         private void Update()
@@ -38,7 +38,7 @@ namespace ImmersiveGames.CameraManagers
 
         public void ShakeCamera(float intensity, float time)
         {
-            _cineMachineBasicMultiChannelPerlin.m_AmplitudeGain = intensity;
+            _cineMachineBasicMultiChannelPerlin.AmplitudeGain = intensity;
             _startingIntensity = intensity;
             
             _shakeTimerTotal = time;
@@ -51,18 +51,18 @@ namespace ImmersiveGames.CameraManagers
             {
                 //Debug.Log($"Timer: {_shakeTimer}");
                 _shakeTimer -= Time.deltaTime;
-                _cineMachineBasicMultiChannelPerlin.m_AmplitudeGain =
+                _cineMachineBasicMultiChannelPerlin.AmplitudeGain =
                     Mathf.Lerp(_startingIntensity, 0f, 1 - (_shakeTimer / _shakeTimerTotal));
             }
             else
             {
-                _cineMachineBasicMultiChannelPerlin.m_AmplitudeGain = 0f;
+                _cineMachineBasicMultiChannelPerlin.AmplitudeGain = 0f;
             }
         }
 
         public void StopShake()
         {
-            _cineMachineBasicMultiChannelPerlin.m_AmplitudeGain = 0f;
+            _cineMachineBasicMultiChannelPerlin.AmplitudeGain = 0f;
         }
     }
 }

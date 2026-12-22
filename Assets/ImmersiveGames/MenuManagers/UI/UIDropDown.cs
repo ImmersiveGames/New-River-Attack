@@ -51,7 +51,7 @@ namespace ImmersiveGames.MenuManagers.UI
 
             foreach (var localizedText in options.Select(t => t.GetLocalizedString()))
             {
-                Dropdown.options.Add(new TMP_Dropdown.OptionData(localizedText, null));
+                Dropdown.options.Add(new TMP_Dropdown.OptionData(localizedText, null, Color.white));
             }
 
             Dropdown.value = SelectedOptionIndex;
